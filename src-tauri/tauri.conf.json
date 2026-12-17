@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Xolve Budget",
+  "version": "1.1.0",
+  "identifier": "com.xolve.budget",
+  "build": { "frontendDist": "../dist" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Xolve Budget",
+        "url": "budget/index.html",
+        "width": 1200,
+        "height": 820,
+        "minWidth": 360,
+        "minHeight": 560
+      }
+    ],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg"],
+    "publisher": "Xolve",
+    "copyright": "© 2026 Xolve",
+    "category": "Finance",
+    "shortDescription": "Budget planner and spending tracker",
+    "longDescription": "Plan the month, track spending in two taps, save for rent and school fees, and see your next 12 months. Your figures stay on this computer.",
+    "homepage": "https://xolve-it.pages.dev/budget/",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser" } },
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "10.15" }
+  }
+}

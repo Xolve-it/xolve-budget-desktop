@@ -1,0 +1,9 @@
+{
+  "identifier": "default",
+  "description": "The planner window may open web links and email in the person's own browser or mail app.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://*" }, { "url": "mailto:*" }] }
+  ]
+}

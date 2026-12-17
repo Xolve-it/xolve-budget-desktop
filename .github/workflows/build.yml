@@ -1,0 +1,108 @@
+name: Build Windows and Mac apps
+
+# Builds Xolve Budget from the planner files on the live website repo and publishes the installers
+# as a GitHub release. The website links to the stable "latest" download names:
+#   https://github.com/Xolve-it/xolve-budget-desktop/releases/latest/download/Xolve-Budget-Setup.exe
+#   https://github.com/Xolve-it/xolve-budget-desktop/releases/latest/download/Xolve-Budget.dmg
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            args: ""
+            targets: ""
+          - os: macos-latest
+            name: mac
+            args: "--target universal-apple-darwin"
+            targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the planner from the website
+        uses: actions/checkout@v4
+        with:
+          repository: Xolve-it/xolve-it.github.io
+          path: site
+
+      - name: Copy the planner files
+        shell: bash
+        run: |
+          mkdir -p dist/budget dist/css dist/js dist/assets/brand
+          cp site/budget/index.html dist/budget/
+          cp site/css/style.css site/css/budget.css dist/css/
+          cp site/js/budget.js site/js/pricing.js dist/js/
+          cp site/assets/brand/xolve-wordmark-reversed.svg dist/assets/brand/
+          cp site/favicon.svg dist/
+          # local files: drop cache-busting ?v= numbers, the web manifest and the github.io redirect
+          perl -pi -e 's/\?v=\d+//g; s/^<link rel="manifest".*\n//; s/^<script>if \(location\.hostname.*\n//' dist/budget/index.html
+          printf '<!doctype html><meta http-equiv="refresh" content="0;url=budget/index.html">' > dist/index.html
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.targets }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - run: npm install
+
+      - name: Make the app icons
+        run: npx tauri icon icon-source.png
+
+      - name: Build
+        run: npx tauri build ${{ matrix.args }}
+
+      - name: Collect the installer
+        shell: bash
+        run: |
+          mkdir -p out
+          if [ "${{ matrix.name }}" = "windows" ]; then
+            cp src-tauri/target/release/bundle/nsis/*-setup.exe out/Xolve-Budget-Setup.exe
+          else
+            cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg out/Xolve-Budget.dmg
+          fi
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          TAG="v$VERSION"
+          ls -l out
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/* --clobber
+          else
+            gh release create "$TAG" out/* --title "Xolve Budget $VERSION" --latest --notes "Xolve Budget Planner for Windows (Xolve-Budget-Setup.exe) and Mac (Xolve-Budget.dmg, Apple silicon and Intel). Your budget is saved on your computer only. More: https://xolve-it.pages.dev/budget/"
+          fi
