@@ -1,7 +1,7 @@
 {
   "name": "xolve-budget-desktop",
   "private": true,
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Windows and Mac apps for the Xolve Budget Planner",
   "scripts": { "tauri": "tauri" },
   "devDependencies": { "@tauri-apps/cli": "^2" }
