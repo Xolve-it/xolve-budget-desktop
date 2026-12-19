@@ -20,7 +20,7 @@ Then run the build again. The Store package is named `...-Store.msix` (a `...-TE
 
 ## Pricing and availability
 - Markets: all. Price: **Free**. Visibility: public.
-- Optional **Budget Plus** subscription (Personal Plus, Business Plus, Business Pro) is sold on the Xolve website (https://xolve-it.pages.dev/start/budget/) and paid to Xolve directly. Store policy lets non-game apps use their own payment for this; don't set up Store add-ons for it.
+- Optional **Budget Plus** subscription (Personal Plus, Business Plus, and three Business Pro tiers that include financial models) is sold on the Xolve website (https://xolve-it.pages.dev/start/budget/) and paid to Xolve directly. Store policy lets non-game apps use their own payment for this; don't set up Store add-ons for it.
 
 ## Properties
 - Category: **Personal finance**.
