@@ -46,11 +46,11 @@ Then run the build again. The Store package is named `...-Store.msix` (a `...-TE
 
 **Description**
 
-Give every naira a job.
+Give every ₦aira a job.
 
 Xolve Budget is a simple, honest budget planner for households, freelancers and small businesses. Plan the month, record money in and out in two taps, and fill savings pots for rent, school fees and December before they're due. Then see where your money will be in 12 months.
 
-• Plan: give every naira a job. See what's ready to plan, what you've spent and what's safe to spend today.
+• Plan: give every ₦aira a job. See what's ready to plan, what you've spent and what's safe to spend today.
 • Track: add money in or out in two taps, across bank, cash, POS and mobile money.
 • Pots: spread rent, school fees, festivals and big buys across the months before they're due.
 • 12-month forecast: see your cash at the end of each month, with a good-year and a tough-year view, using real inflation figures.
@@ -66,10 +66,10 @@ Need more? Xolve builds bank-ready financial models for loans and investors. One
 Plan the month, track spending, fill your rent and school-fees pots, and see your next 12 months. Your figures stay on your computer.
 
 **What's new in this version**
-Free Xolve account (Google, Microsoft, email or phone), a clearly marked example budget, and Xolve-branded installer.
+Budget calculators (split my money, savings goals, loans, Nigerian take-home pay, break-even). Bring in an existing budget from Excel, Word, PDF or Google Sheets, or scan a paper one with Budget Plus. Download your budget as Excel, Word or PDF, or open it in Google Sheets or Docs.
 
 **Product features** (one per line)
-- Monthly plan: give every naira a job
+- Monthly plan: give every ₦aira a job
 - Track money in and out in two taps
 - Savings pots for rent, school fees and festivals
 - Money guide: see how your plan compares with recommended ranges for personal and business budgets
@@ -77,7 +77,10 @@ Free Xolve account (Google, Microsoft, email or phone), a clearly marked example
 - 12-month cash forecast with good and tough years
 - Personal and business budgets kept apart
 - Your figures stay on your computer
-- Backup, CSV export and print
+- Calculators: split my money, savings goals, loans, take-home pay, break-even and more
+- Bring in a budget from Excel, Word, PDF or Google Sheets; scan a paper one with Budget Plus
+- Download as Excel, Word or PDF, or open in Google Sheets or Docs
+- Backup and print
 
 **Search terms** (up to 7)
 budget, budget planner, expense tracker, money, savings, personal finance, naira
