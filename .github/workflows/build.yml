@@ -42,7 +42,7 @@ jobs:
           mkdir -p dist/budget dist/css dist/js dist/assets/brand
           cp site/budget/index.html dist/budget/
           cp site/css/style.css site/css/budget.css dist/css/
-          cp site/js/budget.js site/js/pricing.js dist/js/
+          cp site/js/budget.js site/js/xcalc.js site/js/pricing.js dist/js/
           cp site/assets/brand/xolve-wordmark-reversed.svg dist/assets/brand/
           cp site/favicon.svg dist/
           # import/export libraries and PDF fonts; the scanning engine (ocr/, ~8 MB) loads from the website when first used
