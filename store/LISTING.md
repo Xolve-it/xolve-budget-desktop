@@ -66,7 +66,7 @@ Need more? Xolve builds bank-ready financial models for loans and investors. One
 Plan the month, track spending, fill your rent and school-fees pots, and see your next 12 months. Your figures stay on your computer.
 
 **What's new in this version**
-Budget calculators (split my money, savings goals, loans, Nigerian take-home pay, break-even). Bring in an existing budget from Excel, Word, PDF or Google Sheets, or scan a paper one with Budget Plus. Download your budget as Excel, Word or PDF, or open it in Google Sheets or Docs.
+A simpler look: a Home screen that tells you what you can spend each day and what needs attention, plain section names with icons, help on every page and a 1-minute tour. Budget calculators (split my money, savings goals, loans, Nigerian take-home pay, break-even). Bring in an existing budget from Excel, Word, PDF or Google Sheets, or scan a paper one with Budget Plus. Download your budget as Excel, Word or PDF, or open it in Google Sheets or Docs.
 
 **Product features** (one per line)
 - Monthly plan: give every ₦aira a job
