@@ -1,6 +1,6 @@
 [package]
 name = "xolve-budget"
-version = "1.8.1"
+version = "1.9.0"
 description = "Xolve Budget Planner"
 authors = ["Xolve"]
 edition = "2021"
