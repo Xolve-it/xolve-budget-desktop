@@ -167,5 +167,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" out/* --clobber
           else
-            gh release create "$TAG" out/* --title "Xolve Budget $VERSION" --latest --notes "Xolve Budget Planner for Windows (Xolve-Budget-Setup.exe) and Mac (Xolve-Budget.dmg, Apple silicon and Intel). Your budget is saved on your computer, with optional encrypted Backup and sync on Budget Plus. New in this version: the Invoice Maker. Type what you sold, send a clean invoice as a PDF, see who still owes you, and add payments to your business budget with one tick. Free for 5 invoices a month. More: https://xolve-it.pages.dev/budget/"
+            gh release create "$TAG" out/* --title "Xolve Budget $VERSION" --latest --notes "Xolve Budget Planner for Windows (Xolve-Budget-Setup.exe) and Mac (Xolve-Budget.dmg, Apple silicon and Intel). Your budget is saved on your computer, with optional encrypted Backup and sync on Budget Plus. New in this version: answers to your budget questions show the real amounts, worked out on your computer. Also here: the Invoice Maker. Type what you sold, send a clean invoice as a PDF, see who still owes you, and add payments to your business budget with one tick. Free for 5 invoices a month. More: https://xolve-it.pages.dev/budget/"
           fi
