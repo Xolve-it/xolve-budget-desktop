@@ -8,12 +8,26 @@ on:
   workflow_dispatch:
   push:
     tags: ["v*"]
+  # 7 January 2027, 6am in Lagos: rebuild once, so the downloads go back to the usual icon after Christmas.
+  # (GitHub can only repeat a date every year; the "when" job lets it through in 2027 only.)
+  schedule:
+    - cron: "0 5 7 1 *"
 
 permissions:
   contents: write
 
 jobs:
+  when:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        run: if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date +%Y)" = "2027" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+
   build:
+    needs: when
+    if: needs.when.outputs.go == 'yes'
     strategy:
       fail-fast: false
       matrix:
