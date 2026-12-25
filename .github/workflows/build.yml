@@ -57,7 +57,7 @@ jobs:
           cp site/budget/index.html dist/budget/
           cp site/invoices/index.html dist/invoices/
           cp site/css/style.css site/css/nav.css site/css/budget.css site/css/xai.css site/css/invoices.css site/css/xmas.css dist/css/
-          cp site/js/nav.js site/js/motion.js site/js/budget.js site/js/xcalc.js site/js/xcards.js site/js/pricing.js site/js/xai.js site/js/invoices.js site/js/xmas.js dist/js/
+          cp site/js/nav.js site/js/motion.js site/js/budget.js site/js/xcalc.js site/js/xcards.js site/js/pricing.js site/js/xai.js site/js/invoices.js site/js/xmas.js site/js/xfield.js dist/js/
           cp site/assets/brand/xolve-wordmark-reversed.svg dist/assets/brand/
           cp site/favicon.svg dist/
           # the Christmas theme (shows itself 1 December to 6 January) and its pictures
